@@ -1,10 +1,7 @@
 ### API
 
 ```
-POST: api/get_incoming
-	-> IN: {sation_id: 123}
-    <- OUT: [ {area, count}, ... ] 
-POST: api/get_outgoing
-	-> IN: {sation_id: 123}
-    <- OUT: [ {area, count}, ... ]
+POST: api/cluster
+    -> {id: 123, lat: 123, lng: 123}
+    <- [{lat: 123, lng: 123, count: 3, station: true}, {}, {}, ...]
 ```
