@@ -12,8 +12,41 @@ We are not able to form an efficient query for `daytimes`. Our idea was to have 
 
 
 **Metrics**
-* `SELECT COUNT(ID) FROM NYCCAB.FARE WHERE ID < 10 AND hour(PICKUP_TIME) IN (0, 1, 2, 3, 4, 5, 6)` took around 3 minutes
-* `SELECT COUNT(ID) FROM NYCCAB.FARE WHERE ID < 10 AND year(PICKUP_TIME) IN (2010, 2011, 2012, 2013)` took around 1.5 minutes
+```SQL
+SELECT COUNT(ID) FROM NYCCAB.FARE WHERE ID < 10 AND hour(PICKUP_TIME) IN (0, 1, 2, 3, 4, 5, 6)
+``` 
+took around 3 minutes
+
+
+```SQL
+SELECT COUNT(ID) FROM NYCCAB.FARE WHERE ID < 10 AND year(PICKUP_TIME) IN (2010, 2011, 2012, 2013)
+``` 
+took around 1.5 minutes
 
 # SQL and HANA (Evolution of queries)
-### Iterations through different approaches of querying the database most efficiently
+### Iterations through different approaches of querying the database most efficiently (clustering of outgoing rides defined by a stationary point)
+**1.** Blended by HANAs performance we tried to use a loop in our backend and fired queries sequentially. This lead to huge performance problems so that we received our results for a 10x10 cluster on manhatten after **6 minutes**. It was obvious that this approach is dumb as the database´s optimizer doesn´t have a chance to improve the query really. 
+
+**2.** Next we came up with a huge query which was hard to generate for each cluster-point. We basically had something like
+```SQL
+SELECT COUNT(ID) FROM NYCCAB.TRIP 
+WHERE [Pickup Lat-Range] AND [Pickup Lng-Range] 
+AND [Dropoff Lat-Range] AND [Dropoff Lng-Range] 
+AND [optional filters]
+```
+Those cluster-pieces were put together by a `UNION ALL` statement. The same query as in **1** with the exact same result ran in around **15 seconds**. We then had a scaling problem described in **Backend** above. So we wanted to reduce the size of the query-string.
+
+**3.** The idea was to build a temporary view to operate on. So we had something like `CREATE TEMPORARY VIEW ... [Pickup- Lat-Range] AND [Pickup Lng-Range] AND [optional filters]`. Then we ran our query, which was much smaller now, on this view. So we could use smaller clustering-sizes. The query was always a bit slower than **2** - probably because of `CREATE VIEW` and `DROP VIEW`. Further it is bad style to create views temporarily. So we thought of another idea.
+
+**4.** On the research for a way to query *efficiently, without view and having a small query-string* we tried to use subqueries. The idea is quite similar to using views but works within one query and thus is better. 
+```SQL
+SELECT COUNT(ID) FROM(
+    SELECT ID FROM NYCCAB.TRIP 
+    WHERE [dropoff Lat-Range] AND [dropoff Lng-Range]
+    UNION ALL
+    SELECT ID FROM NYCCAB.TRIP
+    WHERE ...)
+WHERE [pickup Lat-Range] AND [pickup Lng-Range]
+AND [optional filters]
+GROUP BY [Unique identifiers for cluster e.g. midpoint]
+```
