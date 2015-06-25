@@ -23,7 +23,7 @@ SELECT COUNT(ID) FROM NYCCAB.FARE WHERE ID < 10 AND year(PICKUP_TIME) IN (2010, 
 ``` 
 took around 1.5 minutes
 
-**Solution for a long year()-query is the following
+**Solution for a long year()-query is the following**
 ```SQL
 SELECT COUNT(ID) FROM NYCCAB.FARE WHERE ID < 10 AND year(cast(PICKUP_TIME as DATE)) IN (2010, 2011, 2012, 2013)
 ```
