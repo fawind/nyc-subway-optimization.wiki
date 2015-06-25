@@ -23,6 +23,11 @@ SELECT COUNT(ID) FROM NYCCAB.FARE WHERE ID < 10 AND year(PICKUP_TIME) IN (2010, 
 ``` 
 took around 1.5 minutes
 
+**Solution for a long year()-query is the following
+```SQL
+SELECT COUNT(ID) FROM NYCCAB.FARE WHERE ID < 10 AND year(cast(PICKUP_TIME as DATE)) IN (2010, 2011, 2012, 2013)
+```
+
 # SQL and HANA (Evolution of queries)
 ### Iterations through different approaches of querying the database most efficiently (clustering of outgoing rides defined by a stationary point)
 **1.** Blended by HANAs performance we tried to use a loop in our backend and fired queries sequentially. This lead to huge performance problems so that we received our results for a 10x10 cluster on manhatten after **6 minutes**. It was obvious that this approach is dumb as the database´s optimizer doesn´t have a chance to improve the query really. 
