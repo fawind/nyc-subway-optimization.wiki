@@ -5,9 +5,9 @@ POST: api/cluster/[incoming|outgoing]
 {
     station: stationData,
     blocksize: 123,
-    box: [topLeft, bottomRight],
+    box: boxData,
     filter: {
-        date: [from, to]
+        date: timeSpan
         years: [year1, year2, ...]
         time: [[from, to], [from, to] ... ]
     }
@@ -22,9 +22,19 @@ stationData = {
     lng: 123,
 }
 
-topLeft|bottomRight = {
+boxData = {
+   topLeft: topLeftValue,
+   bottomRight: bottomRightValue
+}
+
+[topLeft|bottomRight]Value = {
     lat: 40.23523,
     lng: -70.234232
+}
+
+date = {
+    from: date,
+    to: date
 }
 ```
 
