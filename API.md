@@ -3,9 +3,7 @@
 ```Javascript
 POST: api/cluster/[incoming|outgoing]
 {
-    id: 'stationID'
-    lat: 123,
-    lng: 123,
+    station: stationData,
     blocksize: 123,
     box: [topLeft, bottomRight],
     filter: {
@@ -18,6 +16,12 @@ POST: api/cluster/[incoming|outgoing]
 
 **More specific definitions**
 ```Javascript
+stationData = {
+    id: 4,
+    lat: 123,
+    lng: 123,
+}
+
 topLeft|bottomRight = {
     lat: 40.23523,
     lng: -70.234232
