@@ -4,7 +4,7 @@
 POST: api/cluster/[incoming|outgoing]
 {
     station: stationData,
-    blocksize: 123,
+    blockSize: 123,
     box: boxData,
     filter: {
         date: timeSpan
