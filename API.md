@@ -38,7 +38,7 @@ date = {
 }
 ```
 
-'time is left out right now'
+`time is left out right now`
 
 `from|to is integer-value between 0 and 24`
 
