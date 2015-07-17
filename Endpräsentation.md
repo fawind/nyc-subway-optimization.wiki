@@ -23,6 +23,9 @@
 ### Anmerkungen
 
 * Hangout am Sonntag wann?
+* Infos die ich brauche:
+ * Anzahl Medallions
+ * Anzahl Fahrten
 
 ***
 
