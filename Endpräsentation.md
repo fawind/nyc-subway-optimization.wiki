@@ -1,4 +1,4 @@
-### Struktur:
+### Struktur
 
 * The Data
 * Our Goal
@@ -11,7 +11,7 @@
 * The Data
 * ...?
 
-### Wer trägt was vor (Vorschlag)
+### Wer trägt was vor
 
 * Alexander
  * Obstacles
@@ -25,6 +25,9 @@
 * Hangout am Sonntag wann?
 
 ***
+
+_Note: Alles obige sind nur Vorschläge, bitte editiert das so wie ihr das für richtig(er) haltet_
+
 
 Link zu den Slides
 
