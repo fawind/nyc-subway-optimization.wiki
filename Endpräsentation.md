@@ -9,7 +9,7 @@
 ### Besonders wichtige Dinge, die genannt werden müssen
 
 * The Data
-* ...?
+* Algorithmus für die Optimierung
 
 ### Wer trägt was vor
 
